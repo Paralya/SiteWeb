@@ -14,11 +14,11 @@ const thumbnail = data.video && thumbnails[`../assets/videos/${data.video}.jpg`]
 if (data.video && !thumbnail) throw new Error(`${id}: src/assets/videos/${data.video}.jpg is missing`);
 
 const day = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
-const dates = data.end ? day.formatRange(data.date, data.end) : day.format(data.date);
+const dates = data.end ? `Du ${day.formatRange(data.date, data.end).replace(/\s*\u2013\s*/, " au ")}` : day.format(data.date);
 ---
 
 <article id={id} data-event data-date={data.date.getTime()} data-kind={data.kind} data-level={data.level}>
-	<p class="meta"><time datetime={data.date.toISOString().slice(0, 10)}>{dates}</time><span>{KINDS[data.kind]}</span></p>
+	<p class="meta"><time datetime={data.date.toISOString().slice(0, 10)}>{dates.replace(/\b1 /g, "1er ")}</time><span>{KINDS[data.kind]}</span></p>
 	<h3><a href={`#${id}`}>{french(data.title)}</a></h3>
 	<p class="summary">{french(data.summary)}</p>
 	{data.facts.length > 0 && <ul>{data.facts.map(([value, label]) => <li><b>{value}</b> {label}</li>)}</ul>}

@@ -183,5 +183,5 @@ function shareCurrent(): void {
 }
 
 addEventListener("scroll", follow, { passive: true });
-addEventListener("resize", render);
+new ResizeObserver(render).observe(ruler);
 new ResizeObserver(measure).observe(story);
