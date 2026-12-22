@@ -4,17 +4,18 @@ import { KINDS, french } from "../data/labels";
 import Layout from "../layouts/Layout.astro";
 
 const START = Date.UTC(2017, 9, 1);
-const TODAY = Date.now();
-const position = (date: number): string => `${((date - START) / (TODAY - START)) * 100}%`;
+/** Thirty days ahead, which leaves room for a project about to open. */
+const END = Date.now() + 30 * 86_400_000;
+const position = (date: number): string => `${((date - START) / (END - START)) * 100}%`;
 
 const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
-const years = Array.from({ length: new Date(TODAY).getUTCFullYear() - 2017 }, (_, i) => 2018 + i);
+const years = Array.from({ length: new Date().getUTCFullYear() - 2017 }, (_, i) => 2018 + i);
 const dated = PROJECTS.map(project => ({
 	...project,
 	start: project.start ? Date.parse(project.start) : undefined,
 	end: project.end ? Date.parse(project.end) : undefined,
 }));
-const bars = dated.flatMap(({ name, kind, start, end = TODAY }) => (start ? [{ name, kind, start, end }] : [])).sort((a, b) => a.start - b.start);
+const bars = dated.flatMap(({ name, kind, start, end = END }) => (start ? [{ name, kind, start, end }] : [])).sort((a, b) => a.start - b.start);
 const period = (start: number, end?: number): string =>
 	end ? month.formatRange(start, end).replace(/\s*\u2013\s*/, " à ") : `depuis ${month.format(start)}`;
 ---
@@ -119,7 +120,7 @@ const period = (start: number, end?: number): string =>
 		content: "";
 		position: absolute;
 		bottom: 0.2rem;
-		left: var(--start);
+		left: min(var(--start), 100% - 6px);
 		width: max(var(--end) - var(--start), 6px);
 		height: 6px;
 		border-radius: 3px;

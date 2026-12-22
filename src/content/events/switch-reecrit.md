@@ -1,10 +1,10 @@
 ---
-title: "Switch 2.0"
+title: "Le Switch est réécrit"
 date: 2025-08-26
 era: aujourdhui
 kind: projet
 level: 1
-source: "1409899369691349136"
+source: "1409898525600382987"
 summary: "Dix mois de travail, surtout dans le code, aboutissent à une version entièrement revue. Le principe reste le même : les joueurs votent pour choisir le prochain mini-jeu."
 facts:
   - ["10", "mois de travail"]
@@ -16,7 +16,7 @@ La plus grande partie du travail ne se voit pas : Stoupy a réécrit le fonction
 >
 > Stoupy, le jour de la sortie
 
-Une soirée se déroule simplement. Plusieurs mini-jeux sont proposés, chacun vote, la partie dure quelques minutes, et l'on recommence. Certains jeux datent de la V1, comme Spectres Game, Layers ou GlassRunner.
+Une soirée se déroule simplement. Plusieurs mini-jeux sont proposés, chacun vote, la partie dure quelques minutes, et l'on recommence. Certains jeux datent de Paralya V1, comme Spectres Game, Layers ou GlassRunner.
 
 Le code est public, sur GitHub.
 

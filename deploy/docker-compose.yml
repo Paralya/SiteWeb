@@ -1,0 +1,25 @@
+
+name: paralya
+
+services:
+  site:
+    container_name: site-paralya
+    restart: unless-stopped
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    networks:
+      - proxied
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=proxied"
+      # Longer than the rules of web-paralya, so Traefik tries it first. The uploads stay on web-paralya.
+      - "traefik.http.routers.site-paralya.rule=(Host(`paralya.fr`) || Host(`www.paralya.fr`)) && !PathPrefix(`/uploads`)"
+      - "traefik.http.routers.site-paralya.entrypoints=websecure"
+      - "traefik.http.routers.site-paralya.tls.certresolver=leresolver"
+      - "traefik.http.services.site-paralya.loadbalancer.server.port=80"
+
+networks:
+  proxied:
+    external: true
+

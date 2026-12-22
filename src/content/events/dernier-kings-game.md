@@ -17,7 +17,11 @@ Le Démon propose des contrats. Il offre des objets et de la puissance à qui ac
 
 Les deux personnages sont joués par Luxio, qui jongle entre plusieurs comptes. Vers la fin, le Roi prend même possession d'un joueur, avec sa complicité.
 
-Il referme ainsi un concept qu'il anime depuis plus de quatre ans, et considère cette partie comme la meilleure de toutes.
+Il referme ainsi un concept qu'il anime depuis plus de quatre ans.
+
+> « pour moi celle-ci fut la meilleure de toute »
+>
+> Luxio, dans son bilan de la partie
 
 **La suite.** Le Roi revient en novembre 2024, cette fois dans une école.
 

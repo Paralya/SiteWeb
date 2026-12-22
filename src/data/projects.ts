@@ -23,9 +23,9 @@ export interface Project {
 
 export const PROJECTS: Project[] = [
 	{
-		name: "Switch", kind: "projet", fate: "vivant", start: "2022-08-22", event: "switch-2",
+		name: "Switch V2", kind: "projet", fate: "vivant", start: "2026-12-26", event: "switch-v2",
 		text: "Des mini-jeux qui s'enchaînent, et les joueurs votent pour choisir le suivant.",
-		became: "Plus de 40 mini-jeux, sur switch.paralya.fr.",
+		became: "Elle sort le 26 décembre 2026, sur switch.paralya.fr.",
 	},
 	{
 		name: "Stardust Fragment", kind: "minecraft", fate: "vivant", start: "2018-07-26", event: "stardust-v4",
@@ -43,11 +43,6 @@ export const PROJECTS: Project[] = [
 		became: "Deux des mini-jeux les plus joués du Switch.",
 	},
 	{
-		name: "GlassRunner", kind: "minecraft", fate: "vivant", start: "2019-05-22", event: "glassrunner",
-		text: "Un mini-jeu d'airdox_, inspiré d'IceRunner.",
-		became: "Il a rejoint le Switch.",
-	},
-	{
 		name: "StatArena", kind: "animation", fate: "suite", start: "2026-06-26", end: "2026-07-15", event: "stat-arena",
 		text: "Dix épreuves où il faut deviner ce que feront les autres.",
 		became: "Une version 2.0 est en préparation.",
@@ -56,6 +51,11 @@ export const PROJECTS: Project[] = [
 		name: "ChooseTheRightPath", kind: "animation", fate: "suite", event: "choose-the-right-path",
 		text: "Une histoire commencée en janvier 2023, dont les joueurs choisissent la suite en équipes de deux.",
 		became: "La fin de l'histoire est prévue pour 2027.",
+	},
+	{
+		name: "Switch V1", kind: "projet", fate: "termine", start: "2022-08-22", end: "2026-12-26", event: "switch-reecrit",
+		text: "Commencé en même temps que Paralya V2, avec quatre jeux prêts dès le premier mois.",
+		became: "Plus de 40 mini-jeux et plus de 4 000 parties plus tard, la V2 prend le relais.",
 	},
 	{
 		name: "King's Game", kind: "animation", fate: "termine", start: "2018-06-03", end: "2022-07-31", event: "dernier-kings-game",
