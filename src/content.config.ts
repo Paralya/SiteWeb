@@ -17,6 +17,8 @@ const events = defineCollection({
 		source: z.string(),
 		/** YouTube id, whose thumbnail is `src/assets/videos/<id>.jpg`. */
 		video: z.string().optional(),
+		/** Caption of the picture `src/assets/events/<event id>.jpg`. */
+		picture: z.string().optional(),
 		summary: z.string(),
 		facts: z.array(z.tuple([z.string(), z.string()])).default([]),
 	}),

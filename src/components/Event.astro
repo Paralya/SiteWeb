@@ -9,9 +9,12 @@ interface Props {
 }
 
 const { id, data, rendered } = Astro.props.event;
-const thumbnails = import.meta.glob<{ default: ImageMetadata }>("../assets/videos/*.jpg", { eager: true });
-const thumbnail = data.video && thumbnails[`../assets/videos/${data.video}.jpg`]?.default;
-if (data.video && !thumbnail) throw new Error(`${id}: src/assets/videos/${data.video}.jpg is missing`);
+const images = import.meta.glob<{ default: ImageMetadata }>("../assets/{videos,events}/*.jpg", { eager: true });
+const load = (path: string): ImageMetadata => {
+	const image = images[`../assets/${path}.jpg`];
+	if (!image) throw new Error(`${id}: src/assets/${path}.jpg is missing`);
+	return image.default;
+};
 
 const day = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const dates = data.end ? `Du ${day.formatRange(data.date, data.end).replace(/\s*\u2013\s*/, " au ")}` : day.format(data.date);
@@ -23,11 +26,19 @@ const dates = data.end ? `Du ${day.formatRange(data.date, data.end).replace(/\s*
 	<p class="summary">{french(data.summary)}</p>
 	{data.facts.length > 0 && <ul>{data.facts.map(([value, label]) => <li><b>{value}</b> {label}</li>)}</ul>}
 	{
-		thumbnail && (
+		data.video && (
 			<a class="video" href={`https://youtu.be/${data.video}`} target="_blank" rel="noopener">
-				<Image src={thumbnail} alt="" width={720} />
+				<Image src={load(`videos/${data.video}`)} alt="" width={720} />
 				<span>Voir la vidéo sur YouTube</span>
 			</a>
+		)
+	}
+	{
+		data.picture && (
+			<figure>
+				<Image src={load(`events/${id}`)} alt="" width={720} />
+				<figcaption>{french(data.picture)}</figcaption>
+			</figure>
 		)
 	}
 	{rendered?.html && <details><summary>Lire la suite</summary><Fragment set:html={french(rendered.html)} /></details>}
@@ -105,17 +116,24 @@ const dates = data.end ? `Du ${day.formatRange(data.date, data.end).replace(/\s*
 		font: 400 1.75rem/1 var(--display);
 	}
 
-	.video {
+	.video,
+	figure {
 		position: relative;
 		display: block;
 		margin-top: 1.25rem;
 	}
 
-	.video img {
+	img {
 		display: block;
 		width: 100%;
 		height: auto;
 		border-radius: 10px;
+	}
+
+	figcaption {
+		margin-top: 0.4rem;
+		color: var(--soft);
+		font-size: 0.9375rem;
 	}
 
 	.video span {

@@ -23,6 +23,8 @@ const PAGES = { "/histoire": "Histoire", "/projets": "Projets" };
 		<meta name="description" content={description} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
+		<meta property="og:image" content={new URL("/partage.jpg", Astro.site)} />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="theme-color" content="#070b20" />
 		<link rel="icon" href="/favicon.ico" />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
