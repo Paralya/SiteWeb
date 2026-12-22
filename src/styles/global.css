@@ -54,6 +54,50 @@ p {
 	text-wrap: pretty;
 }
 
+.lead {
+	max-width: 38rem;
+	margin-top: 1rem;
+	font-size: 1.1875rem;
+}
+
+.note {
+	max-width: 44rem;
+	margin-top: 0.75rem;
+	color: var(--soft);
+	font-size: 0.9375rem;
+}
+
+.ranking {
+	margin-top: 1rem;
+}
+
+.ranking li {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-bottom: 0.4rem;
+	padding: 0.5rem 0.75rem;
+	border-radius: 6px;
+	background: linear-gradient(90deg, var(--cloud) var(--share), var(--dusk) var(--share));
+	font-weight: 600;
+}
+
+.ranking span:not(:first-child) {
+	color: #c6cdf5;
+	font-variant-numeric: tabular-nums;
+	font-weight: 400;
+}
+
+/** Read aloud, never drawn. */
+.sr {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
 .sky .dust {
 	fill: #cfd6ff;
 }

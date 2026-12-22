@@ -1,38 +1,37 @@
 ---
 import { getCollection } from "astro:content";
 import Moon from "../components/Moon.astro";
+import { HOME } from "../data/home";
 import { ERAS, french } from "../data/labels";
 import { PROJECTS } from "../data/projects";
+import figures from "../data/switch-v1.json";
 import Layout from "../layouts/Layout.astro";
 import { END, drawSky, toPixels } from "../scripts/sky";
 
 const SKY_HEIGHT = 300;
 /** Cuts the empty pixels before the first month and after the last one, where the clouds would end on a cliff. */
 const SKY_BOX = `22 0 ${toPixels(END, 0) - 39} ${SKY_HEIGHT}`;
-const HIGHLIGHTS = ["stat-arena", "kings-game-academy", "elections-2024", "loup-garou-noel-2023"];
-const SWITCH = {
-	date: "22 décembre 2026",
-	facts: [["4 282", "parties jouées"], ["327", "joueurs"], ["27", "joueurs en même temps, le record"]],
-	games: [["Murder Mystery", 5500], ["Spectres Game", 3396], ["Block Party", 2729], ["Traitors Game", 2669], ["SheepWars", 2146], ["Pitchout", 2006]],
-} as const;
+const MOST_PLAYED = figures.modes.slice(0, 6);
+const FACTS = [
+	[figures.games, "parties jouées"],
+	[figures.visitors, "joueurs"],
+	[figures.peak, "joueurs en même temps, le record"],
+] as const;
 
 const events = (await getCollection("events")).sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
 const stars = events.map(({ id, data }) => ({ id, time: data.date.getTime(), level: data.level }));
-const highlights = HIGHLIGHTS.map(id => events.find(event => event.id === id)!);
+const highlights = HOME.highlights.map(id => events.find(event => event.id === id)!);
 const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
 ---
 
 <Layout
-	title="Paralya, on joue ensemble depuis 2017"
-	description="Un Discord où l'on joue ensemble depuis 2017 : le Switch et ses mini-jeux Minecraft, des Loups-Garous de plusieurs jours et des soirées entre habitués."
+	title={HOME.tabTitle}
+	description={HOME.description}
 >
 	<div class="hero">
 		<div class="wrap">
-			<h1>On joue ensemble depuis 2017</h1>
-			<p>
-				Paralya est une petite communauté Discord. On y fait des soirées mini-jeux sur Minecraft, des Loups-Garous qui durent plusieurs jours, et de
-				grandes animations inventées sur place.
-			</p>
+			<h1>{HOME.title}</h1>
+			<p>{HOME.intro}</p>
 			<p class="actions"><a class="button" href="/discord/">Rejoindre le Discord</a> <a href="#switch">Découvrir le Switch</a></p>
 			<Moon />
 		</div>
@@ -46,26 +45,24 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 		<div class="wrap split">
 			<div>
 				<h2>Le Switch</h2>
-				<p class="lead">
-					Notre serveur Minecraft. Plus de 40 mini-jeux s'y enchaînent, et tout le monde vote pour choisir le suivant. Une partie dure quelques minutes, et
-					l'on recommence.
-				</p>
-				<button id="address" data-address="switch.paralya.fr"><b>switch.paralya.fr</b><span aria-live="polite">Copier l'adresse</span></button>
-				<ul class="facts">{SWITCH.facts.map(([value, label]) => <li><b>{value}</b> {label}</li>)}</ul>
+				<p class="lead">{HOME.switchIntro}</p>
+				<button id="address" data-address={HOME.switchAddress}><b>{HOME.switchAddress}</b><span aria-live="polite">Copier l'adresse</span></button>
+				<ul class="facts">{FACTS.map(([value, label]) => <li><b>{value.toLocaleString("fr-FR")}</b> {label}</li>)}</ul>
 			</div>
 			<div>
 				<h3>Les plus joués</h3>
-				<ol class="games">
-					{SWITCH.games.map(([name, count]) => <li style={{ "--share": `${(count / SWITCH.games[0][1]) * 100}%` }}><span>{name}</span> <span>{count.toLocaleString("fr-FR")}</span></li>)}
+				<ol class="ranking">
+					{MOST_PLAYED.map(({ name, plays }) => <li style={{ "--share": `${(plays / MOST_PLAYED[0]!.plays) * 100}%` }}><span>{name}</span> <span>{plays.toLocaleString("fr-FR")}</span></li>)}
 				</ol>
-				<p class="note">Participations par mini-jeu. Chiffres du {SWITCH.date}.</p>
+				<p class="note">Participations par mini-jeu sur le Switch V1, au {figures.date}.</p>
+				<p class="note"><a href="/switch/">Voir tous les chiffres du Switch V1</a></p>
 			</div>
 		</div>
 	</section>
 
 	<section class="wrap">
 		<h2>Les grandes animations</h2>
-		<p class="lead">Elles se jouent par messages, sur plusieurs jours ou plusieurs mois. Luxio en écrit les règles, et les joueurs s'occupent du reste.</p>
+		<p class="lead">{HOME.animations}</p>
 		<ul class="rows">
 			<li class="next">
 				<p>Bientôt</p>
@@ -105,11 +102,8 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 
 	<section class="wrap people">
 		<h2>Qui fait Paralya</h2>
-		<p class="lead">Luxio invente et organise les animations. Stoupy développe le Switch et les datapacks. Ils ont réuni leurs deux serveurs en février 2018.</p>
-		<p>
-			D'autres ont porté des projets entiers : airdox_ avec GlassRunner, e_ψ_lon avec le bot des Loups-Garous, leEtan avec Dethrone the King, Holawr et TMH avec
-			Paralya Animations. Zacatruc, Skyzew et Louis ont organisé des soirées et des parties.
-		</p>
+		<p class="lead">{HOME.founders}</p>
+		<p>{HOME.organisers}</p>
 		<p class="actions"><a class="button" href="/discord/">Rejoindre le Discord</a></p>
 	</section>
 </Layout>
@@ -231,12 +225,6 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 		font-size: 1.5rem;
 	}
 
-	.lead {
-		max-width: 38rem;
-		margin-top: 1rem;
-		font-size: 1.1875rem;
-	}
-
 	.split {
 		display: grid;
 		grid-template-columns: 1.3fr 1fr;
@@ -289,33 +277,6 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 	.facts b {
 		color: var(--ink);
 		font: 400 1.75rem/1 var(--display);
-	}
-
-	.games {
-		margin-top: 1rem;
-	}
-
-	.games li {
-		display: flex;
-		justify-content: space-between;
-		gap: 1rem;
-		margin-bottom: 0.4rem;
-		padding: 0.5rem 0.75rem;
-		border-radius: 6px;
-		background: linear-gradient(90deg, var(--cloud) var(--share), var(--dusk) var(--share));
-		font-weight: 600;
-	}
-
-	.games span:last-child {
-		color: #c6cdf5;
-		font-variant-numeric: tabular-nums;
-		font-weight: 400;
-	}
-
-	.note {
-		margin-top: 0.75rem;
-		color: var(--soft);
-		font-size: 0.9375rem;
 	}
 
 	.rows {

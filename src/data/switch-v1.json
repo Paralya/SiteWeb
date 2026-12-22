@@ -1,0 +1,360 @@
+{
+	"games": 4282,
+	"plays": 41885,
+	"date": "22 décembre 2026",
+	"peak": 36,
+	"visitors": 327,
+	"players": 262,
+	"hours": 5285,
+	"days": 238,
+	"successes": 3454,
+	"votes": 2195,
+	"months": [
+		["2022-10", 9],
+		["2022-11", 15],
+		["2022-12", 6],
+		["2023-01", 6],
+		["2023-02", 4],
+		["2023-03", 2],
+		["2023-04", 0],
+		["2023-05", 4],
+		["2023-06", 1],
+		["2023-07", 19],
+		["2023-08", 17],
+		["2023-09", 1],
+		["2023-10", 11],
+		["2023-11", 6],
+		["2023-12", 59],
+		["2024-01", 75],
+		["2024-02", 65],
+		["2024-03", 53],
+		["2024-04", 31],
+		["2024-05", 34],
+		["2024-06", 32],
+		["2024-07", 24],
+		["2024-08", 4],
+		["2024-09", 20],
+		["2024-10", 41],
+		["2024-11", 3],
+		["2024-12", 24],
+		["2025-01", 6],
+		["2025-02", 0],
+		["2025-03", 20],
+		["2025-04", 9],
+		["2025-05", 0],
+		["2025-06", 1],
+		["2025-07", 23],
+		["2025-08", 24],
+		["2025-09", 0],
+		["2025-10", 14],
+		["2025-11", 10],
+		["2025-12", 31],
+		["2026-01", 3],
+		["2026-02", 32],
+		["2026-03", 21],
+		["2026-04", 50],
+		["2026-05", 5],
+		["2026-06", 0],
+		["2026-07", 40],
+		["2026-08", 28],
+		["2026-09", 14],
+		["2026-10", 0],
+		["2026-11", 51],
+		["2026-12", 11]
+	],
+	"week": [
+		[11, 13, 7, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, 2, 2, 6, 9, 18, 17, 12, 16],
+		[5, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 9, 9, 4, 10, 13, 22, 22, 12],
+		[12, 7, 9, 4, 2, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 3, 3, 1, 15, 16, 18, 37, 49, 41],
+		[25, 9, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 3, 1, 2, 4, 0, 0, 4, 30, 33, 30],
+		[22, 8, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, 8, 10, 13, 22, 28, 42, 80, 79, 79],
+		[46, 17, 10, 4, 0, 0, 0, 0, 0, 0, 0, 1, 3, 13, 80, 139, 115, 82, 69, 42, 68, 97, 105, 86],
+		[66, 40, 28, 9, 0, 0, 0, 0, 0, 0, 0, 4, 4, 5, 43, 106, 49, 72, 56, 25, 3, 21, 26, 18]
+	],
+	"hoursPlayed": [61, 179, 78, 9],
+	"deaths": {
+		"total": 60838,
+		"nobody": 17875,
+		"player": 39650,
+		"creeper": 1819,
+		"warden": 823,
+		"wither": 188,
+		"rabbit": 1,
+		"llama": 1
+	},
+	"km": {
+		"air": 37249,
+		"foot": 14406,
+		"kart": 1836,
+		"boat": 602
+	},
+	"jumps": 5499832,
+	"arrows": 455710,
+	"snowBlocks": 193259,
+	"sheep": 5508,
+	"tnt": 18576,
+	"goldenApples": 56690,
+	"bells": 1977,
+	"nights": 10,
+	"births": 1,
+	"modes": [
+		{
+			"name": "Murder Mystery",
+			"plays": 5500,
+			"players": 232,
+			"rating": 4.34
+		},
+		{
+			"name": "Spectres Game",
+			"plays": 3393,
+			"players": 233,
+			"rating": 4.3
+		},
+		{
+			"name": "Block Party",
+			"plays": 2729,
+			"players": 229,
+			"rating": 4.63
+		},
+		{
+			"name": "Traitors Game",
+			"plays": 2666,
+			"players": 223,
+			"rating": 4.04
+		},
+		{
+			"name": "SheepWars",
+			"plays": 2146,
+			"players": 214,
+			"rating": 4.15
+		},
+		{
+			"name": "Pitchout",
+			"plays": 2003,
+			"players": 216,
+			"rating": 3.82
+		},
+		{
+			"name": "Protect The King",
+			"plays": 1828,
+			"players": 197,
+			"rating": 3.61
+		},
+		{
+			"name": "Infected",
+			"plays": 1764,
+			"players": 198,
+			"rating": 3.76
+		},
+		{
+			"name": "Pillars of Fortune",
+			"plays": 1748,
+			"players": 188,
+			"rating": 4.14
+		},
+		{
+			"name": "Panic Chase",
+			"plays": 1295,
+			"players": 185,
+			"rating": 3.14
+		},
+		{
+			"name": "Beat The Kings",
+			"plays": 1083,
+			"players": 180,
+			"rating": 3.08
+		},
+		{
+			"name": "Guy Shooter",
+			"plays": 1023,
+			"players": 194,
+			"rating": 3.76
+		},
+		{
+			"name": "TNT Run",
+			"plays": 1001,
+			"players": 189,
+			"rating": 3.85
+		},
+		{
+			"name": "Memory Mine",
+			"plays": 891,
+			"players": 169,
+			"rating": 3.54
+		},
+		{
+			"name": "Bombardment",
+			"plays": 880,
+			"players": 185,
+			"rating": 3.81
+		},
+		{
+			"name": "Cigogne",
+			"plays": 816,
+			"players": 188,
+			"rating": 3.47
+		},
+		{
+			"name": "Moutron",
+			"plays": 808,
+			"players": 173,
+			"rating": 3.58
+		},
+		{
+			"name": "Spleef",
+			"plays": 793,
+			"players": 180,
+			"rating": 3.68
+		},
+		{
+			"name": "Castagne RP",
+			"plays": 743,
+			"players": 172,
+			"rating": 3.48
+		},
+		{
+			"name": "Creeper Apocalypse",
+			"plays": 722,
+			"players": 176,
+			"rating": 3.28
+		},
+		{
+			"name": "Race",
+			"plays": 717,
+			"players": 157,
+			"rating": 3.52
+		},
+		{
+			"name": "MiniGolf",
+			"plays": 696,
+			"players": 178,
+			"rating": 3.22
+		},
+		{
+			"name": "Fireblast",
+			"plays": 683,
+			"players": 161,
+			"rating": 3.9
+		},
+		{
+			"name": "Warden Escape",
+			"plays": 630,
+			"players": 181,
+			"rating": 3.15
+		},
+		{
+			"name": "One Shot",
+			"plays": 595,
+			"players": 148,
+			"rating": 3.39
+		},
+		{
+			"name": "Fish Fight",
+			"plays": 460,
+			"players": 147,
+			"rating": 3.36
+		},
+		{
+			"name": "Simultaneous Jump",
+			"plays": 456,
+			"players": 146,
+			"rating": 2.4
+		},
+		{
+			"name": "Pitch Creep",
+			"plays": 416,
+			"players": 136,
+			"rating": 3.41
+		},
+		{
+			"name": "Build Battle",
+			"plays": 319,
+			"players": 102,
+			"rating": 4.22
+		},
+		{
+			"name": "Laser Game",
+			"plays": 303,
+			"players": 128,
+			"rating": 3.63
+		},
+		{
+			"name": "Layers 4 Teams",
+			"plays": 279,
+			"players": 122,
+			"rating": 3.28
+		},
+		{
+			"name": "Feed Fast",
+			"plays": 273,
+			"players": 100,
+			"rating": 2.86
+		},
+		{
+			"name": "Thunder Spear",
+			"plays": 263,
+			"players": 113,
+			"rating": 2.73
+		},
+		{
+			"name": "Snowball Painter",
+			"plays": 242,
+			"players": 102,
+			"rating": 2.76
+		},
+		{
+			"name": "Rush The Point",
+			"plays": 240,
+			"players": 103,
+			"rating": 3.56
+		},
+		{
+			"name": "Rush The Flag",
+			"plays": 238,
+			"players": 97,
+			"rating": 3.48
+		},
+		{
+			"name": "Capture The Flag",
+			"plays": 232,
+			"players": 118,
+			"rating": 3.72
+		},
+		{
+			"name": "Dé à Coudre",
+			"plays": 211,
+			"players": 112,
+			"rating": 2.67
+		},
+		{
+			"name": "Layers 2 Teams",
+			"plays": 206,
+			"players": 102,
+			"rating": 3.07
+		},
+		{
+			"name": "Coin Chaser",
+			"plays": 175,
+			"players": 101,
+			"rating": 2.65
+		},
+		{
+			"name": "Shoot Da'Sheep",
+			"plays": 140,
+			"players": 71,
+			"rating": 3.35
+		},
+		{
+			"name": "MLG à Coudre",
+			"plays": 87,
+			"players": 44,
+			"rating": null
+		},
+		{
+			"name": "GlassRunner",
+			"plays": 78,
+			"players": 42,
+			"rating": null
+		}
+	]
+}

@@ -1,0 +1,447 @@
+---
+import figures from "../data/switch-v1.json";
+import Layout from "../layouts/Layout.astro";
+
+const { deaths, hoursPlayed, km, modes } = figures;
+const number = (value: number): string => value.toLocaleString("fr-FR");
+
+const monthName = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
+const months = figures.months.map(([month, players]) => ({ month: `${month}`, name: monthName.format(new Date(`${month}-01`)), players: Number(players) }));
+const busiest = months.reduce((best, month) => (month.players > best.players ? month : best));
+
+const DAYS = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
+const HOURS = [13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1, 2, 3];
+/** An hour after midnight belongs to the evening of the day before. */
+const evenings = DAYS.map((name, day) => ({ name, visits: HOURS.map(hour => figures.week[hour < 12 ? (day + 1) % 7 : day]![hour]!) }));
+const mostVisits = Math.max(...evenings.flatMap(day => day.visits));
+
+const METRICS = {
+	plays: { label: "Les plus joués", unit: "participations", most: modes[0]!.plays },
+	players: { label: "Les plus essayés", unit: "joueurs différents", most: figures.players },
+	rating: { label: "Les mieux notés", unit: "sur 5", most: 5 },
+} as const;
+
+const HEADLINES = [
+	[number(figures.games), "parties jouées"],
+	[number(figures.hours), "heures de jeu, tous joueurs réunis"],
+	[number(figures.visitors), "joueurs venus au moins une fois"],
+	[number(figures.peak), "joueurs en même temps, le 19 avril 2026"],
+];
+const REGULARS = [
+	["Moins d'une heure", hoursPlayed[0]!],
+	["De 1 à 10 heures", hoursPlayed[1]!],
+	["De 10 à 100 heures", hoursPlayed[2]!],
+	["Plus de 100 heures", hoursPlayed[3]!],
+] as const;
+const DEATHS = [
+	[deaths.player, "tués par un autre joueur."],
+	[deaths.nobody, "morts sans personne à accuser : le vide, la lave, une chute."],
+	[deaths.creeper, "soufflés par un creeper."],
+	[deaths.warden, "rattrapés par un warden."],
+	[deaths.wither, "abattus par un wither."],
+	[deaths.rabbit, "tué par un lapin."],
+	[deaths.llama, "tué par un lama."],
+] as const;
+const FACTS = [
+	[`${number(km.air)} km`, "dans les airs, presque le tour de la Terre."],
+	[`${number(km.foot)} km`, "à pied, en marchant, en courant ou accroupi."],
+	[`${number(km.kart)} km`, "en kart. Pour Minecraft, chaque kart est un cochon déguisé."],
+	[number(figures.jumps), "sauts, soit plus de mille par heure de jeu."],
+	[number(figures.arrows), "tirs à l'arc."],
+	[number(figures.snowBlocks), "blocs de neige cassés, surtout pour faire tomber les autres au Spleef."],
+	[number(figures.goldenApples), "pommes dorées mangées."],
+	[number(figures.sheep), "moutons tués, sur un serveur qui a deux mini-jeux pour ça."],
+	[number(figures.bells), "coups de cloche, pour rien."],
+	[number(figures.nights), "nuits passées dans un lit."],
+	[number(figures.births), "seul animal né en quatre ans."],
+];
+const RECORDS = [
+	["Block Party", "14 manches", "avant la dernière chute."],
+	["Feed Fast", "107 points", "en une partie, par Stoupy."],
+	["Bombardment", "87 secondes", "sous les bombes, par Stoupy."],
+	["MiniGolf", "4 coups", "et 17 secondes pour finir un parcours."],
+	["Lobby", "4,24 secondes", "pour réussir le plus court des sauts."],
+];
+---
+
+<Layout title="Le Switch V1 en chiffres" description="Parties, joueurs, mini-jeux préférés, morts et kilomètres : tout ce que le Switch V1 a compté avant de laisser la place à la V2.">
+	<div class="intro wrap">
+		<h1>Le Switch V1 en chiffres</h1>
+		<p class="lead">
+			Le 26 décembre 2026, la V2 remet les compteurs à zéro. Voici tout ce que le serveur a vu passer depuis 2022, arrêté au {figures.date}.
+		</p>
+		<ul class="headlines">{HEADLINES.map(([value, label]) => <li><b>{value}</b>{label}</li>)}</ul>
+		<p class="note">
+			Une partie réunit en moyenne dix joueurs. Sur les {number(figures.hours)} heures, 1 066 sont celles de Stoupy, qui développe le serveur.
+		</p>
+	</div>
+
+	<section class="wrap">
+		<h2>Mois par mois</h2>
+		<p class="readout" data-default={`${busiest.name}, le meilleur mois : ${busiest.players} joueurs`} aria-hidden="true"></p>
+		<ol class="months" data-chart style={{ "--count": months.length }}>
+			{
+				months.map(({ month, name, players }) => (
+					<li data-readout={`${name} : ${players} ${players > 1 ? "joueurs" : "joueur"}`} class:list={{ year: month.endsWith("-01"), best: players === busiest.players }}>
+						<i style={{ height: `${(players / busiest.players) * 100}%` }} />
+						<span class="sr">{name} : {players}</span>
+						{month.endsWith("-01") && <b aria-hidden="true">{month.slice(0, 4)}</b>}
+					</li>
+				))
+			}
+		</ol>
+		<p class="note">Joueurs qui ont débloqué au moins un succès dans le mois. Les autres ne laissent pas de trace datée, il y en a donc eu un peu plus.</p>
+	</section>
+
+	<section class="wrap split">
+		<div>
+			<h2>Le samedi, surtout</h2>
+			<p class="readout" data-default="Le pic : le samedi à 15 h" aria-hidden="true"></p>
+			<table class="week" data-chart>
+				<thead>
+					<tr><td></td>{HOURS.map((hour, i) => <th scope="col"><span class:list={{ sr: i % 2 }}>{hour} h</span></th>)}</tr>
+				</thead>
+				<tbody>
+					{
+						evenings.map(({ name, visits }) => (
+							<tr>
+								<th scope="row">{name.slice(0, 3)}<span class="sr">{name.slice(3)}</span></th>
+								{visits.map((count, i) => (
+									<td data-readout={`${name}, ${HOURS[i]} h : ${count} ${count > 1 ? "passages" : "passage"}`} style={{ "--heat": `${(count / mostVisits) * 100}%` }}>
+										<span class="sr">{count}</span>
+									</td>
+								))}
+							</tr>
+						))
+					}
+				</tbody>
+			</table>
+			<p class="note">Un passage, c'est un joueur actif à cette heure-là, un jour donné. Après minuit, on compte encore la soirée de la veille.</p>
+		</div>
+		<div>
+			<h2>Les habitués</h2>
+			<p class="lead">Neuf joueurs y ont passé plus de cent heures.</p>
+			<ul class="ranking">
+				{REGULARS.map(([label, players]) => <li style={{ "--share": `${(players / Math.max(...hoursPlayed)) * 100}%` }}><span>{label}</span> <span>{players} joueurs</span></li>)}
+			</ul>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<h2>Les {modes.length} mini-jeux</h2>
+		<p class="lead">
+			Murder Mystery est le plus joué et Block Party le mieux noté. Neuf joueurs sur dix ont essayé Spectres Game.
+		</p>
+		<div class="sorts" role="group" aria-label="Classer les mini-jeux">
+			{Object.entries(METRICS).map(([metric, { label }], i) => <button data-metric={metric} aria-pressed={i === 0 ? "true" : "false"}>{label}</button>)}
+		</div>
+		<ol class="ranking modes" data-by="plays">
+			{
+				modes.map(mode => (
+					<li data-plays={mode.plays} data-players={mode.players} data-rating={mode.rating ?? 0} style={{ "--share": `${(mode.plays / METRICS.plays.most) * 100}%` }}>
+						<span>{mode.name}</span>
+						<span class="plays">{number(mode.plays)}</span>
+						<span class="players">{number(mode.players)}</span>
+						<span class="rating">{mode.rating?.toLocaleString("fr-FR", { minimumFractionDigits: 2 }) ?? "Trop peu de votes"}</span>
+					</li>
+				))
+			}
+		</ol>
+		<p class="note" id="unit" aria-live="polite">En {METRICS.plays.unit} : une partie à dix joueurs compte dix fois.</p>
+	</section>
+
+	<section class="wrap split">
+		<div>
+			<h2>{number(deaths.total)} morts</h2>
+			<ul class="list">{DEATHS.map(([count, text]) => <li><b>{number(count)}</b> <span>{text}</span></li>)}</ul>
+		</div>
+		<div>
+			<h2>Les records</h2>
+			<ul class="list records">{RECORDS.map(([game, value, text]) => <li><b>{value}</b> <span>{text} <em>{game}</em></span></li>)}</ul>
+		</div>
+	</section>
+
+	<section class="wrap last">
+		<h2>Et en vrac</h2>
+		<ul class="facts">{FACTS.map(([value, text]) => <li><b>{value}</b>{text}</li>)}</ul>
+		<p class="lead next">La suite s'écrit dans la V2, sur <strong>switch.paralya.fr</strong>. <a href="/histoire/#switch-v2">Voir la place du Switch dans l'histoire de Paralya</a></p>
+	</section>
+</Layout>
+
+<script>
+	import figures from "../data/switch-v1.json";
+
+	for (const chart of document.querySelectorAll<HTMLElement>("[data-chart]")) {
+		const readout = chart.previousElementSibling as HTMLElement;
+		const show = (mark: HTMLElement | null) => {
+			chart.querySelector(".current")?.classList.remove("current");
+			mark?.classList.add("current");
+			readout.textContent = mark?.dataset["readout"] ?? readout.dataset["default"]!;
+		};
+
+		show(null);
+		chart.addEventListener("pointerover", event => show((event.target as Element).closest<HTMLElement>("[data-readout]")));
+		chart.addEventListener("pointerleave", event => event.pointerType === "mouse" && show(null));
+	}
+
+	const list = document.querySelector<HTMLOListElement>(".modes")!;
+	const items = [...list.children] as HTMLLIElement[];
+	const UNITS = {
+		plays: { most: figures.modes[0]!.plays, text: "En participations : une partie à dix joueurs compte dix fois." },
+		players: { most: figures.players, text: `En joueurs différents, sur les ${figures.players} qui ont joué au moins une partie.` },
+		rating: { most: 5, text: `Note moyenne sur 5, d'après ${figures.votes.toLocaleString("fr-FR")} votes. Il en faut au moins quinze pour être classé.` },
+	};
+	items.forEach((item, i) => item.style.setProperty("view-transition-name", `mode-${i}`));
+
+	const sortBy = (metric: keyof typeof UNITS) => {
+		const value = (item: HTMLLIElement) => Number(item.dataset[metric]);
+		list.dataset["by"] = metric;
+		list.append(...items.toSorted((a, b) => value(b) - value(a)));
+		for (const item of items) item.style.setProperty("--share", `${(value(item) / UNITS[metric].most) * 100}%`);
+		document.querySelector("#unit")!.textContent = UNITS[metric].text;
+	};
+
+	const buttons = document.querySelectorAll<HTMLButtonElement>("[data-metric]");
+	for (const button of buttons) {
+		button.addEventListener("click", () => {
+			for (const other of buttons) other.ariaPressed = `${other === button}`;
+			const sort = () => sortBy(button.dataset["metric"] as keyof typeof UNITS);
+			if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("startViewTransition" in document)) sort();
+			else document.startViewTransition(sort);
+		});
+	}
+</script>
+
+<style>
+	.intro {
+		padding: clamp(2.5rem, 7vw, 5rem) 0 0;
+	}
+
+	h1 {
+		max-width: 12ch;
+		font-size: clamp(3rem, 9vw, 6rem);
+		line-height: 0.95;
+	}
+
+	h2 {
+		font-size: clamp(2.25rem, 5vw, 3.5rem);
+		line-height: 1;
+	}
+
+	section {
+		padding-top: clamp(4rem, 9vw, 7rem);
+	}
+
+	.last {
+		padding-bottom: clamp(5rem, 11vw, 9rem);
+	}
+
+	ul,
+	ol {
+		padding: 0;
+		list-style: none;
+	}
+
+	.split {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(26rem, 100%), 1fr));
+		gap: clamp(4rem, 9vw, 7rem) clamp(2rem, 6vw, 5rem);
+	}
+
+	.headlines {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+		gap: 1.5rem 2rem;
+		margin-top: 2.5rem;
+		color: var(--soft);
+	}
+
+	.headlines b {
+		display: block;
+		margin-bottom: 0.35rem;
+		color: var(--meteor);
+		font: 400 clamp(2.75rem, 6vw, 4rem)/1 var(--display);
+	}
+
+	.readout {
+		min-height: 1.6em;
+		margin-top: 1rem;
+		color: var(--meteor);
+		font-weight: 600;
+	}
+
+	.readout::first-letter {
+		text-transform: uppercase;
+	}
+
+	.months {
+		display: grid;
+		grid-template-columns: repeat(var(--count), 1fr);
+		height: clamp(11rem, 26vw, 18rem);
+		margin: 0.75rem 0 2.25rem;
+		border-bottom: 1px solid var(--line);
+	}
+
+	.months li {
+		position: relative;
+		display: flex;
+		align-items: end;
+		padding-inline: clamp(0.5px, 0.15vw, 2px);
+	}
+
+	.months i {
+		width: 100%;
+		border-radius: 4px 4px 0 0;
+		background: var(--soft);
+	}
+
+	.months .best i,
+	.months .current i {
+		background: var(--meteor);
+	}
+
+	.months .year::before {
+		content: "";
+		position: absolute;
+		inset: 0 auto -0.5rem 0;
+		border-left: 1px solid var(--line);
+	}
+
+	.months b {
+		position: absolute;
+		top: calc(100% + 0.4rem);
+		left: 0.3rem;
+		color: var(--soft);
+		font-size: 0.8125rem;
+	}
+
+	.week {
+		width: 100%;
+		margin-top: 0.75rem;
+		border-spacing: 2px;
+		table-layout: fixed;
+	}
+
+	.week th {
+		padding: 0;
+		color: var(--soft);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		text-align: left;
+		white-space: nowrap;
+	}
+
+	.week tr > :first-child {
+		width: 2.4rem;
+	}
+
+	.week td[data-readout] {
+		height: clamp(1.4rem, 3.2vw, 2.1rem);
+		border-radius: 3px;
+		background: color-mix(in oklab, var(--ink) var(--heat), var(--dusk));
+	}
+
+	.week .current {
+		outline: 2px solid var(--meteor);
+	}
+
+	.sorts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1.5rem;
+	}
+
+	.sorts button {
+		padding: 0.6rem 1.1rem;
+		border: 2px solid var(--line);
+		border-radius: 99px;
+		background: none;
+		color: var(--ink);
+		font: 600 1rem "Figtree Variable", sans-serif;
+		cursor: pointer;
+	}
+
+	.sorts button:hover {
+		border-color: var(--soft);
+	}
+
+	.sorts button[aria-pressed="true"] {
+		border-color: var(--meteor);
+		background: var(--meteor);
+		color: var(--deep);
+	}
+
+	.modes {
+		columns: 2;
+		column-gap: 1.5rem;
+	}
+
+	.modes li {
+		break-inside: avoid;
+	}
+
+	.modes:not([data-by="plays"]) .plays,
+	.modes:not([data-by="players"]) .players,
+	.modes:not([data-by="rating"]) .rating {
+		display: none;
+	}
+
+	.list {
+		margin-top: 1.5rem;
+	}
+
+	.list li {
+		display: grid;
+		grid-template-columns: 6.5rem 1fr;
+		gap: 0.25rem 1.25rem;
+		align-items: baseline;
+		padding: 0.7rem 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.list b {
+		font: 400 1.5rem/1.1 var(--display);
+		text-align: right;
+	}
+
+	.records li {
+		grid-template-columns: 9.5rem 1fr;
+	}
+
+	.list em {
+		display: block;
+		color: var(--soft);
+		font-size: 0.9375rem;
+		font-style: normal;
+	}
+
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+		gap: 2rem 2.5rem;
+		margin-top: 2rem;
+		color: var(--soft);
+	}
+
+	.facts b {
+		display: block;
+		margin-bottom: 0.25rem;
+		color: var(--ink);
+		font: 400 2.25rem/1.1 var(--display);
+	}
+
+	.next {
+		margin-top: 3.5rem;
+	}
+
+	.next a {
+		color: var(--meteor);
+	}
+
+	@media (max-width: 760px) {
+		.modes {
+			columns: 1;
+		}
+	}
+</style>

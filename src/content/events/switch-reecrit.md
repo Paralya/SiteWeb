@@ -20,5 +20,5 @@ Une soirée se déroule simplement. Plusieurs mini-jeux sont proposés, chacun v
 
 Le code est public, sur GitHub.
 
-**En chiffres.** En décembre 2026, le Switch compte plus de 40 mini-jeux, 4 282 parties jouées et 327 joueurs. Le plus demandé est Murder Mystery.
+**En chiffres.** En décembre 2026, le Switch compte plus de 40 mini-jeux, 4 282 parties jouées et 327 joueurs. Le plus demandé est Murder Mystery. [Voir tous les chiffres](/switch/).
 
