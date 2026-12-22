@@ -1,0 +1,21 @@
+---
+title: Naissance du GiletsJaunesUHC
+date: 2018-11-30
+era: v1
+kind: minecraft
+level: 1
+source: "518162429436231691"
+summary: Stoupy invente un UHC à rôles cachés inspiré de l'actualité. Gouvernement et Gilets jaunes s'affrontent sans savoir qui est qui.
+facts:
+  - ["37", "joueurs au maximum"]
+  - ["3", "camps"]
+---
+
+Le mouvement a commencé deux semaines plus tôt. Dans le jeu, le Président et ses ministres font face aux porte-parole des Gilets jaunes, et un politicien infiltré joue pour l'autre camp.
+
+Cinq jours plus tard, une nouvelle version ajoute les CRS, les casseurs, qui jouent pour eux-mêmes, et un traître tiré au sort parmi les CRS.
+
+C'est le mode de jeu qui aura fait venir le plus de monde. Stoupy l'équilibre et l'enrichit jusqu'à la fermeture du serveur.
+
+**La suite.** Toutes ses versions sont offertes au public en juin 2020.
+

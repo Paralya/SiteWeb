@@ -1,0 +1,50 @@
+:root {
+	color-scheme: dark;
+	--deep: #070b20;
+	--night: #0b1130;
+	--dusk: #131c4d;
+	--cloud: #24306b;
+	--cloud-far: #18214f;
+	--line: #2c3876;
+	--ink: #e4e7ff;
+	--soft: #a9b2e2;
+	--meteor: #ffd9a0;
+	--display: "Lilita One", sans-serif;
+	--star: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+	--out: cubic-bezier(0.16, 1, 0.3, 1);
+	--gutter: clamp(1rem, 4vw, 3rem);
+}
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+}
+
+body {
+	background: var(--night);
+	color: var(--ink);
+	font: 400 1.0625rem/1.6 "Figtree Variable", sans-serif;
+}
+
+::selection {
+	background: var(--meteor);
+	color: var(--deep);
+}
+
+:focus-visible {
+	outline: 3px solid var(--meteor);
+	outline-offset: 2px;
+}
+
+h1,
+h2,
+h3 {
+	font-family: var(--display);
+	font-weight: 400;
+	line-height: 1.1;
+	text-wrap: balance;
+}
+
+p {
+	text-wrap: pretty;
+}

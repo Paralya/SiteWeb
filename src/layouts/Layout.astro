@@ -1,0 +1,72 @@
+---
+import "@fontsource-variable/figtree";
+import "@fontsource/lilita-one/latin-400.css";
+import "../styles/global.css";
+import { Image } from "astro:assets";
+import wordmark from "../assets/wordmark.webp";
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta name="theme-color" content="#070b20" />
+		<link rel="icon" href="/favicon.ico" />
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+	</head>
+	<body>
+		<header>
+			<a href="/" aria-label="Paralya, accueil"><Image src={wordmark} alt="" height={92} loading="eager" /></a>
+			<a class="join" href="/discord">Rejoindre le Discord</a>
+		</header>
+		<main><slot /></main>
+	</body>
+</html>
+
+<style>
+	header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.75rem var(--gutter);
+		background: var(--deep);
+	}
+
+	header a {
+		display: flex;
+	}
+
+	img {
+		width: auto;
+		height: 46px;
+	}
+
+	.join {
+		padding: 0.65rem 1.1rem;
+		border-radius: 99px;
+		background: var(--meteor);
+		color: var(--deep);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.join:hover {
+		background: var(--ink);
+	}
+
+	.join:active {
+		transform: scale(0.98);
+	}
+</style>
