@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
-const PAGES = { "/histoire": "Histoire", "/projets": "Projets" };
+const PAGES = { "/histoire/": "Histoire", "/projets/": "Projets" };
 ---
 
 <!doctype html>
@@ -36,7 +36,7 @@ const PAGES = { "/histoire": "Histoire", "/projets": "Projets" };
 				{Object.entries(PAGES).map(([path, name]) => (
 					<a href={path} aria-current={Astro.url.pathname.startsWith(path) ? "page" : undefined}>{name}</a>
 				))}
-				<a class="join" href="/discord"><span>Rejoindre le </span>Discord</a>
+				<a class="join" href="/discord/"><span>Rejoindre le </span>Discord</a>
 			</nav>
 		</header>
 		<main><slot /></main>

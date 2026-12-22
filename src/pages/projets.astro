@@ -47,7 +47,7 @@ const period = (start: number, end?: number): string =>
 							<p class="meta">
 								<b>{KINDS[kind].replace(/s$/, "")}</b>{start && `, ${period(start, end)}`}
 							</p>
-							<h3>{event ? <a href={`/histoire#${event}`}>{name}</a> : name}</h3>
+							<h3>{event ? <a href={`/histoire/#${event}`}>{name}</a> : name}</h3>
 							<p>{french(text)}</p>
 							<p class="became"><b>La suite.</b> {french(became)}</p>
 						</li>

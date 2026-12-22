@@ -33,10 +33,10 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 				Paralya est une petite communauté Discord. On y fait des soirées mini-jeux sur Minecraft, des Loups-Garous qui durent plusieurs jours, et de
 				grandes animations inventées sur place.
 			</p>
-			<p class="actions"><a class="button" href="/discord">Rejoindre le Discord</a> <a href="#switch">Découvrir le Switch</a></p>
+			<p class="actions"><a class="button" href="/discord/">Rejoindre le Discord</a> <a href="#switch">Découvrir le Switch</a></p>
 			<Moon />
 		</div>
-		<a class="skyline" href="/histoire">
+		<a class="skyline" href="/histoire/">
 			<svg class="sky" viewBox={SKY_BOX} preserveAspectRatio="xMaxYMax slice" aria-hidden="true" set:html={drawSky(stars, 0, SKY_HEIGHT, 14)} />
 			<span>Toute l'histoire, une étoile par événement</span>
 		</a>
@@ -76,7 +76,7 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 					<li>
 						<p>{month.format(data.date)}</p>
 						<div>
-							<h3><a href={`/histoire#${id}`}>{french(data.title)}</a></h3>
+							<h3><a href={`/histoire/#${id}`}>{french(data.title)}</a></h3>
 							<p>{french(data.summary)}</p>
 						</div>
 					</li>
@@ -91,7 +91,7 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 			{
 				ERAS.map(({ id, name, years, intro }) => (
 					<li>
-						<a href={`/histoire#${events.find(event => event.data.era === id)!.id}`}>
+						<a href={`/histoire/#${events.find(event => event.data.era === id)!.id}`}>
 							<span>{years}</span>
 							<b>{name}</b>
 							{intro}
@@ -100,7 +100,7 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 				))
 			}
 		</ol>
-		<p class="more"><a href="/projets">Voir aussi tous les projets, même ceux qui ne sont jamais sortis</a></p>
+		<p class="more"><a href="/projets/">Voir aussi tous les projets, même ceux qui ne sont jamais sortis</a></p>
 	</section>
 
 	<section class="wrap people">
@@ -110,7 +110,7 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 			D'autres ont porté des projets entiers : airdox_ avec GlassRunner, e_ψ_lon avec le bot des Loups-Garous, leEtan avec Dethrone the King, Holawr et TMH avec
 			Paralya Animations. Zacatruc, Skyzew et Louis ont organisé des soirées et des parties.
 		</p>
-		<p class="actions"><a class="button" href="/discord">Rejoindre le Discord</a></p>
+		<p class="actions"><a class="button" href="/discord/">Rejoindre le Discord</a></p>
 	</section>
 </Layout>
 
