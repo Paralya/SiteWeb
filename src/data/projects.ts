@@ -98,6 +98,11 @@ export const PROJECTS: Project[] = [
 		became: "Le nom et l'idée ont donné le Switch, trois ans plus tard.",
 	},
 	{
+		name: "WesternTarget", kind: "minecraft", fate: "termine", event: "western-target",
+		text: "Un mode UHC imaginé par Luxio en 2019, où cow-boys et Indiens s'affrontent.",
+		became: "La première partie publique est gagnée par les Indiens.",
+	},
+	{
 		name: "Serveurs agar.io", kind: "communaute", fate: "termine", start: "2019-01-16", end: "2020-06-30", event: "agar-io",
 		text: "Des règles accélérées, et 40 bots pour ne jamais jouer seul.",
 		became: "Arrêtés le même jour que le serveur Minecraft.",
@@ -105,7 +110,7 @@ export const PROJECTS: Project[] = [
 	{
 		name: "Paralya Animations", kind: "animation", fate: "termine", start: "2019-01-20", end: "2021-12-22", event: "paralya-animations",
 		text: "Un Discord entier pour les animations hors de Minecraft.",
-		became: "Il a disparu avec ses salons.",
+		became: "Il a disparu avec ses salons. Sa dernière trace date de décembre 2021.",
 	},
 	{
 		name: "Paralya V2", kind: "minecraft", fate: "termine", start: "2022-08-13", end: "2023-02-20", event: "ouverture-v2",

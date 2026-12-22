@@ -5,13 +5,13 @@ era: v2
 kind: minecraft
 level: 1
 source: "1007984660472672276"
-picture: "Le vaisseau et la cité de l'End, sur Paralya V2."
+picture: "L'une des images de présentation de Paralya V2."
 summary: "À 14 h, les joueurs découvrent une faction, des mini-jeux et des événements bâtis sur des datapacks publics. Douze jours plus tard, Minecraft-France lui consacre un article."
 ---
 
 Stoupy prévient dans l'annonce qu'il en a sué. Le serveur assemble plusieurs datapacks, dont Stardust Fragment, le sien, et Crazy Adventure, que développe leEtan.
 
-Les joueurs ont des secrets à trouver dès le premier jour, et deux sur trois sont découverts en quelques heures. Le lendemain, le serveur plante trois fois.
+Les joueurs ont des secrets à trouver dès le premier jour, et les deux premiers sont découverts en quelques heures. Le lendemain, l'hébergeur a des ennuis et la connexion ne passe plus.
 
 Un joueur propose alors d'écrire un article, qui paraît sur Minecraft-France avant la fin du mois.
 

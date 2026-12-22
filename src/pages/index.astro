@@ -11,9 +11,9 @@ const SKY_HEIGHT = 300;
 const SKY_BOX = `22 0 ${toPixels(END, 0) - 39} ${SKY_HEIGHT}`;
 const HIGHLIGHTS = ["stat-arena", "kings-game-academy", "elections-2024", "loup-garou-noel-2023"];
 const SWITCH = {
-	date: "20 novembre 2026",
-	facts: [["4 207", "parties jouées"], ["309", "joueurs"], ["27", "joueurs en même temps, le record"]],
-	games: [["Murder Mystery", 403], ["Spectres Game", 232], ["Block Party", 199], ["Traitors Game", 172], ["SheepWars", 139], ["Infected", 139]],
+	date: "22 décembre 2026",
+	facts: [["4 282", "parties jouées"], ["327", "joueurs"], ["27", "joueurs en même temps, le record"]],
+	games: [["Murder Mystery", 5500], ["Spectres Game", 3396], ["Block Party", 2729], ["Traitors Game", 2669], ["SheepWars", 2146], ["Pitchout", 2006]],
 } as const;
 
 const events = (await getCollection("events")).sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
@@ -56,9 +56,9 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 			<div>
 				<h3>Les plus joués</h3>
 				<ol class="games">
-					{SWITCH.games.map(([name, count]) => <li style={{ "--share": `${(count / SWITCH.games[0][1]) * 100}%` }}><span>{name}</span> <span>{count} parties</span></li>)}
+					{SWITCH.games.map(([name, count]) => <li style={{ "--share": `${(count / SWITCH.games[0][1]) * 100}%` }}><span>{name}</span> <span>{count.toLocaleString("fr-FR")}</span></li>)}
 				</ol>
-				<p class="note">Chiffres du {SWITCH.date}.</p>
+				<p class="note">Participations par mini-jeu. Chiffres du {SWITCH.date}.</p>
 			</div>
 		</div>
 	</section>
