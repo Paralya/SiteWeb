@@ -14,5 +14,5 @@ Le 15 avril, en fin de journée, le message d'accueil change : les nouveaux arri
 
 Le serveur Minecraft, lui, n'ouvrira officiellement que trois mois plus tard, sous ce nom-là.
 
-**La suite.** Le nom a survécu à quatre Discords, deux serveurs Minecraft et un faux avis de décès.
+**La suite.** Le nom a survécu à quatre Discords, deux serveurs Minecraft et trois faux avis de décès.
 

@@ -10,7 +10,11 @@ facts:
   - ["10", "mois de travail"]
 ---
 
-La plus grande partie du travail ne se voit pas : Stoupy a réécrit le fonctionnement interne du serveur, et la liste des changements est si longue qu'elle le fait rire lui-même.
+La plus grande partie du travail ne se voit pas : Stoupy a réécrit le fonctionnement interne du serveur, et la liste des changements est très longue.
+
+> « La gueule du ChangeLog je suis mort »
+>
+> Stoupy, le jour de la sortie
 
 Une soirée se déroule simplement. Plusieurs mini-jeux sont proposés, chacun vote, la partie dure quelques minutes, et l'on recommence. Certains jeux datent de la V1, comme Spectres Game, Layers ou GlassRunner.
 

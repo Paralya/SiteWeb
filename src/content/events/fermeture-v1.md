@@ -15,6 +15,10 @@ Stoupy l'annonce vingt jours à l'avance, le temps de monter une vidéo des meil
 
 Le 30 juin, chacun peut récupérer toutes les versions du GiletsJaunesUHC et la saison 4 de Stardust Fragment. Deux ans de travail, offerts à qui veut les ouvrir ou les relancer.
 
+> « Aujourd'hui est un jour qui devait arriver. »
+>
+> Stoupy, au début de l'annonce
+
 Il publie aussi un grand quiz sur l'histoire du serveur, qu'il corrige lui-même comme un professeur, avec un classement à la clé.
 
 **La suite.** Seul le serveur s'arrête. Le jour même, Luxio invite tout le monde à continuer sur Discord, et trois jours plus tard une nouvelle animation commence.

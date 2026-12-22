@@ -173,6 +173,17 @@ const dates = data.end ? `Du ${day.formatRange(data.date, data.end).replace(/\s*
 		margin-top: 0.75rem;
 	}
 
+	details :global(blockquote) {
+		margin: 1.25rem 0;
+		font-size: 1.25rem;
+	}
+
+	details :global(blockquote p:last-child) {
+		margin-top: 0.25rem;
+		color: var(--soft);
+		font-size: 0.9375rem;
+	}
+
 	details :global(strong) {
 		color: var(--meteor);
 		font-weight: 600;
