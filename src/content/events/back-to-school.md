@@ -11,3 +11,5 @@ facts:
   - ["2", "survivants"]
 ---
 
+Les joueurs retrouvent des rôles connus sous une forme scolaire. La partie dure trois jours, et c'est la dernière de ce format à ce jour.
+

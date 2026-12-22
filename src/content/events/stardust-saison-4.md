@@ -13,5 +13,9 @@ facts:
 
 Une bêta d'une semaine a permis de tout tester en décembre. Le wiki propose un guide de départ, parce que le jeu est devenu vaste : objets, machines, dimensions et boss, sans aucun mod à installer.
 
-**La suite.** C'est la dernière saison sur le serveur. Stoupy en fait ensuite un datapack que chacun peut installer chez soi, et en a sorti la quatrième version en 2025.
+Comme à chaque saison, tout le monde repart de zéro sur une petite île. La différence, c'est le chemin à parcourir ensuite. Le skyblock développé en quatre jours a maintenant un an et demi, et plusieurs dimensions à explorer.
+
+En avril 2020, une saison 5 est en préparation, et l'équipe demande des idées aux joueurs. Le serveur ferme avant qu'elle voie le jour.
+
+**La suite.** Stardust Fragment ne s'arrête pas pour autant. Stoupy en fait un datapack que chacun peut installer chez soi, et en a sorti la quatrième version en 2025.
 

@@ -11,9 +11,11 @@ facts:
   - ["4 jours", "pour coder le skyblock"]
 ---
 
-Chaque jeu a son propre serveur, et tout passe par la même adresse. FriendsCube réunit les mini-jeux de Stoupy, MarioKart porte bien son nom, et la PvPBox regroupe plusieurs arènes de combat.
+Trois jours plus tôt, une bêta permet aux premiers curieux de tout essayer. Le jour de l'ouverture, chaque jeu a son propre serveur, et tout passe par la même adresse. Le joueur vient avec la version de Minecraft qu'il préfère, à partir de la 1.8 pour certains jeux.
 
-Stoupy développe presque tout lui-même, en command blocks. Il y voit deux avantages : ils demandent très peu de mémoire au serveur, et ils se modifient facilement.
+FriendsCube réunit les mini-jeux de Stoupy, MarioKart porte bien son nom, et la PvPBox regroupe plusieurs arènes de combat. Stardust Fragment, le skyblock, vient d'être développé en quatre jours.
+
+Il fabrique presque tout lui-même, en command blocks. Il y voit deux avantages : ils demandent très peu de mémoire au serveur, et ils se modifient facilement.
 
 Pour payer la machine, les joueurs peuvent acheter un grade. C'est la seule source de revenus du serveur, et elle décidera de son avenir deux ans plus tard.
 

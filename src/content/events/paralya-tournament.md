@@ -10,3 +10,5 @@ facts:
   - ["5", "jeux"]
 ---
 
+Trois des cinq jeux sont tirés au sort pour chaque poule. Comme il est impossible de réunir tout le monde le même soir, le tournoi se termine quand chacun a trouvé un moment pour jouer.
+

@@ -15,7 +15,9 @@ Le mouvement a commencé deux semaines plus tôt. Dans le jeu, le Président et 
 
 Cinq jours plus tard, une nouvelle version ajoute les CRS, les casseurs, qui jouent pour eux-mêmes, et un traître tiré au sort parmi les CRS.
 
-C'est le mode de jeu qui aura fait venir le plus de monde. Stoupy l'équilibre et l'enrichit jusqu'à la fermeture du serveur.
+Un UHC est une partie de survie où la vie ne remonte pas toute seule : chaque combat coûte cher. Avec des rôles secrets par-dessus, il faut aussi savoir à qui parler. En 2019, des parties ont lieu chaque semaine, et Stoupy équilibre le jeu version après version.
+
+C'est le mode qui aura fait venir le plus de monde. En novembre 2019, un an après sa création, 37 joueurs se présentent pour 30 places.
 
 **La suite.** Toutes ses versions sont offertes au public en juin 2020.
 

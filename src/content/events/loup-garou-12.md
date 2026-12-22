@@ -10,3 +10,5 @@ facts:
   - ["25 941", "messages en un mois"]
 ---
 
+Cinq villageois sont encore debout à la fin, dont deux dont les rôles ont été échangés en cours de partie.
+

@@ -10,3 +10,7 @@ facts:
   - ["18", "mini-jeux"]
 ---
 
+Pas besoin d'être un expert : une construction de cent blocs suffit, parce que Stoupy les assemble pour former des maps. Il considère aussi que chaque membre a son mot à dire sur les décisions.
+
+**La suite.** Le Switch est passé de 18 à 45 mini-jeux.
+

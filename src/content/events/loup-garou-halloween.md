@@ -10,3 +10,7 @@ facts:
   - ["3", "jours"]
 ---
 
+Les loups perdent, l'assassin aussi, et personne n'arrive à éliminer le couple.
+
+Après chaque partie, Luxio note les joueurs sur 20 selon leur stratégie. Les notes donnent un rôle sur le Discord Paralya Animations.
+

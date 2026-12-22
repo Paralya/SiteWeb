@@ -8,3 +8,13 @@ source: "1007984660472672276"
 summary: "À 14 h, les joueurs découvrent une faction, des mini-jeux et des événements bâtis sur des datapacks publics. Douze jours plus tard, Minecraft-France lui consacre un article."
 ---
 
+Stoupy prévient dans l'annonce qu'il en a sué. Le serveur assemble plusieurs datapacks, dont Stardust Fragment, le sien, et Crazy Adventure, que développe leEtan.
+
+Les joueurs ont des secrets à trouver dès le premier jour, et deux sur trois sont découverts en quelques heures. Le lendemain, le serveur plante trois fois.
+
+Un joueur propose alors d'écrire un article, qui paraît sur Minecraft-France avant la fin du mois.
+
+En parallèle, Stoupy a déjà la tête ailleurs. Il a commencé un serveur de mini-jeux où les joueurs votent pour la partie suivante, et son cahier des charges en prévoit 48. Fin août, quatre sont prêts.
+
+**La suite.** Ce projet secondaire s'appelle le Switch. C'est lui qui restera.
+

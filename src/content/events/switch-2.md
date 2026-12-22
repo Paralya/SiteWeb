@@ -10,3 +10,11 @@ facts:
   - ["10", "mois de travail"]
 ---
 
+La plus grande partie du travail ne se voit pas : Stoupy a réécrit le fonctionnement interne du serveur, et la liste des changements est si longue qu'elle le fait rire lui-même.
+
+Une soirée se déroule simplement. Plusieurs mini-jeux sont proposés, chacun vote, la partie dure quelques minutes, et l'on recommence. Certains jeux datent de la V1, comme Spectres Game, Layers ou GlassRunner.
+
+Le code est public, sur GitHub.
+
+**En chiffres.** En novembre 2026, le Switch compte 45 mini-jeux, 4 207 parties jouées et 309 joueurs. Le plus demandé est Murder Mystery.
+

@@ -11,3 +11,5 @@ facts:
   - ["120 h", "de montage"]
 ---
 
+La vidéo dure un peu plus de 17 minutes et mélange souvenirs, interviews de joueurs et statistiques. Elle se termine par quelques images d'une version 2.0, qui demandera encore un an de travail.
+

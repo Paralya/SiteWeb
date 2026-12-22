@@ -8,3 +8,5 @@ source: "1456060655487680735"
 summary: "Among Us, Switch, Gartic Phone : la tradition du 31 décembre tient toujours."
 ---
 
+Une douzaine de personnes passent la soirée ensemble, d'un jeu à l'autre.
+
