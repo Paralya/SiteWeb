@@ -1,0 +1,39 @@
+---
+import Moon from "../components/Moon.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Page introuvable - Paralya" description="Cette page n'existe pas sur le site de Paralya.">
+	<div class="wrap">
+		<Moon />
+		<h1>Il n'y a rien par ici</h1>
+		<p>La page demandée n'existe pas, ou elle a fermé comme quelques serveurs avant elle.</p>
+		<p><a href="/histoire">Les retrouver dans l'histoire de Paralya</a></p>
+	</div>
+</Layout>
+
+<style>
+	.wrap {
+		min-height: 75vh;
+		padding: clamp(3rem, 12vh, 8rem) 0;
+	}
+
+	.wrap :global(.moon) {
+		width: 7rem;
+	}
+
+	h1 {
+		margin: 1.5rem 0 1rem;
+		font-size: clamp(3rem, 9vw, 5.5rem);
+	}
+
+	p {
+		margin-top: 0.75rem;
+		font-size: 1.25rem;
+	}
+
+	a {
+		color: var(--meteor);
+		text-underline-offset: 0.2em;
+	}
+</style>

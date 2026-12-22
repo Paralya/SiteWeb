@@ -1,0 +1,22 @@
+---
+import { moon } from "../scripts/sky";
+
+const NAMED_PARALYA = Date.UTC(2018, 3, 15);
+---
+
+<svg class="moon" viewBox="0 0 100 100" aria-hidden="true">
+	<clipPath id="lit"><path d={moon(NAMED_PARALYA)}></path></clipPath>
+	<circle cx="50" cy="50" r="48" fill="var(--cloud-far)"></circle>
+	<g clip-path="url(#lit)" fill="#c3cbf3">
+		<circle cx="50" cy="50" r="50" fill="#f1f3ff"></circle>
+		<circle cx="38" cy="34" r="8"></circle>
+		<circle cx="62" cy="60" r="11"></circle>
+		<circle cx="36" cy="68" r="5"></circle>
+	</g>
+</svg>
+
+<style>
+	.moon {
+		filter: drop-shadow(0 0 28px #bfc9ff66);
+	}
+</style>

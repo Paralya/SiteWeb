@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Event from "../components/Event.astro";
+import Moon from "../components/Moon.astro";
 import { ERAS, KINDS } from "../data/labels";
 import Layout from "../layouts/Layout.astro";
 
@@ -27,18 +28,9 @@ const zooms = ["L'essentiel", "Les moments", "Tout"];
 			</div>
 		</div>
 		<div id="ruler" tabindex="0" role="slider" aria-label="Frise chronologique" aria-valuemin="1" aria-valuemax={events.length} aria-valuenow="1">
-			<div id="window"><svg id="track" aria-hidden="true"></svg></div>
+			<div id="window"><svg id="track" class="sky" aria-hidden="true"></svg></div>
 			<div id="thread"></div>
-			<svg id="moon" viewBox="0 0 100 100" aria-hidden="true">
-				<clipPath id="lit"><path></path></clipPath>
-				<circle cx="50" cy="50" r="48" fill="var(--cloud-far)"></circle>
-				<g clip-path="url(#lit)" fill="#c3cbf3">
-					<circle cx="50" cy="50" r="50" fill="#f1f3ff"></circle>
-					<circle cx="38" cy="34" r="8"></circle>
-					<circle cx="62" cy="60" r="11"></circle>
-					<circle cx="36" cy="68" r="5"></circle>
-				</g>
-			</svg>
+			<Moon />
 			<p id="caption"><span id="month"></span><span id="era"></span></p>
 		</div>
 	</div>
@@ -152,43 +144,12 @@ const zooms = ["L'essentiel", "Les moments", "Tout"];
 		will-change: transform;
 	}
 
-	#track :global(.dust) {
-		fill: #cfd6ff;
-	}
-
-	#track :global(.far) {
-		fill: var(--cloud-far);
-	}
-
-	#track :global(.near) {
-		fill: var(--cloud);
-	}
-
-	#track :global(.stars path) {
-		fill: var(--ink);
-		transition: fill 0.2s;
-	}
-
 	#track :global(.stars g) {
 		cursor: pointer;
 	}
 
-	#track :global(.stars g:hover path),
-	#track :global(.stars .current path) {
-		fill: var(--meteor);
-	}
-
-	#track :global(line) {
-		stroke: #5563ad;
-	}
-
-	#track :global(text) {
-		fill: var(--soft);
-		font: 600 13px "Figtree Variable", sans-serif;
-	}
-
 	#thread,
-	#moon,
+	#ruler :global(.moon),
 	#caption {
 		position: absolute;
 		pointer-events: none;
@@ -203,11 +164,10 @@ const zooms = ["L'essentiel", "Les moments", "Tout"];
 		background: linear-gradient(var(--meteor), var(--line));
 	}
 
-	#moon {
+	#ruler :global(.moon) {
 		top: 10px;
 		left: calc(var(--needle) - 46px);
 		width: 92px;
-		filter: drop-shadow(0 0 28px #bfc9ff66);
 	}
 
 	#caption {
@@ -292,7 +252,7 @@ const zooms = ["L'essentiel", "Les moments", "Tout"];
 			height: 176px;
 		}
 
-		#moon {
+		#ruler :global(.moon) {
 			left: calc(var(--needle) - 26px);
 			width: 52px;
 		}

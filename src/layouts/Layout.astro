@@ -11,6 +11,7 @@ interface Props {
 }
 
 const { title, description } = Astro.props;
+const PAGES = { "/histoire": "Histoire", "/projets": "Projets" };
 ---
 
 <!doctype html>
@@ -29,22 +30,67 @@ const { title, description } = Astro.props;
 	<body>
 		<header>
 			<a href="/" aria-label="Paralya, accueil"><Image src={wordmark} alt="" height={92} loading="eager" /></a>
-			<a class="join" href="/discord">Rejoindre le Discord</a>
+			<nav>
+				{Object.entries(PAGES).map(([path, name]) => (
+					<a href={path} aria-current={Astro.url.pathname.startsWith(path) ? "page" : undefined}>{name}</a>
+				))}
+				<a class="join" href="/discord"><span>Rejoindre le </span>Discord</a>
+			</nav>
 		</header>
 		<main><slot /></main>
+		<footer>
+			<p>Paralya, depuis 2017</p>
+			<a href="https://github.com/Paralya/Switch">Le code du Switch</a>
+			<a href="https://github.com/Paralya/SiteWeb">Le code du site</a>
+		</footer>
 	</body>
 </html>
 
 <style>
-	header {
+	header,
+	footer {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
 		padding: 0.75rem var(--gutter);
 		background: var(--deep);
 	}
 
-	header a {
+	footer {
+		flex-wrap: wrap;
+		gap: 0.5rem 2rem;
+		padding-block: 2rem;
+		color: var(--soft);
+		font-size: 0.9375rem;
+	}
+
+	footer a {
+		color: inherit;
+		text-underline-offset: 0.2em;
+	}
+
+	footer a:hover {
+		color: var(--ink);
+	}
+
+	nav {
+		display: flex;
+		margin-left: auto;
+		align-items: center;
+		gap: clamp(0.75rem, 2.5vw, 2rem);
+	}
+
+	nav a {
+		color: var(--soft);
+		font-weight: 600;
+		text-decoration: none;
+	}
+
+	nav a:hover,
+	nav a[aria-current] {
+		color: var(--ink);
+	}
+
+	header > a {
 		display: flex;
 	}
 
@@ -53,20 +99,39 @@ const { title, description } = Astro.props;
 		height: 46px;
 	}
 
-	.join {
+	nav .join {
 		padding: 0.65rem 1.1rem;
 		border-radius: 99px;
 		background: var(--meteor);
 		color: var(--deep);
 		font-weight: 700;
-		text-decoration: none;
+		white-space: pre;
 	}
 
-	.join:hover {
+	nav .join:hover {
+		color: var(--deep);
 		background: var(--ink);
 	}
 
 	.join:active {
 		transform: scale(0.98);
+	}
+
+	@media (max-width: 640px) {
+		img {
+			height: 30px;
+		}
+
+		nav {
+			font-size: 0.9375rem;
+		}
+
+		nav .join {
+			padding: 0.5rem 0.8rem;
+		}
+
+		.join span {
+			display: none;
+		}
 	}
 </style>

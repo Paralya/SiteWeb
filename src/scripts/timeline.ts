@@ -62,7 +62,9 @@ function render(): void {
 		level: Number(article.dataset["level"]),
 	}));
 	const top = parseFloat(getComputedStyle(ruler).getPropertyValue("--stars-top"));
-	drawSky(track, stars, zoom, ruler.clientHeight, top);
+	track.setAttribute("width", `${toPixels(END, zoom)}`);
+	track.setAttribute("height", `${ruler.clientHeight}`);
+	track.innerHTML = drawSky(stars, zoom, ruler.clientHeight, top);
 	ruler.ariaValueMax = `${stars.length}`;
 	measure();
 }

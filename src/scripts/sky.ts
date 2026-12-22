@@ -21,12 +21,9 @@ export const toDuration = (pixels: number, zoom: number): number => (pixels / SC
 
 const random = (index: number, seed: number): number => Math.abs(Math.sin(index * 12.9898 + seed) * 43758.5453) % 1;
 
-/** Fills the ruler: one star per event, over clouds as high as the number of messages of each month. */
-export function drawSky(track: SVGSVGElement, stars: Star[], zoom: number, height: number, top: number): void {
+/** SVG content: one star per event, over clouds as high as the number of messages of each month. */
+export function drawSky(stars: Star[], zoom: number, height: number, top: number): string {
 	const width = toPixels(END, zoom);
-	track.setAttribute("width", `${width}`);
-	track.setAttribute("height", `${height}`);
-
 	const dust = Array.from({ length: 420 }, (_, i) => {
 		const [x, y] = [random(i, 1) * width, random(i, 2) * height * 0.8];
 		return `<circle cx="${x}" cy="${y}" r="${0.5 + (i % 3) * 0.4}" opacity="${0.25 + (i % 4) * 0.12}"/>`;
@@ -43,7 +40,7 @@ export function drawSky(track: SVGSVGElement, stars: Star[], zoom: number, heigh
 		return `<line x1="${x}" x2="${x}" y1="${height - 22}" y2="${height}"/><text x="${x + 6}" y="${height - 8}">${first + i}</text>`;
 	});
 
-	track.innerHTML = `<g class="dust">${dust.join("")}</g>
+	return `<g class="dust">${dust.join("")}</g>
 		<path class="far" d="${clouds(zoom, height, 0.5, 26)}"/><path class="near" d="${clouds(zoom, height, 0.42, 0)}"/>
 		<g class="stars">${shapes.join("")}</g><g class="years">${years.join("")}</g>`;
 }

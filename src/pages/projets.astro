@@ -1,0 +1,204 @@
+---
+import { FATES, PROJECTS } from "../data/projects";
+import { KINDS, french } from "../data/labels";
+import Layout from "../layouts/Layout.astro";
+
+const START = Date.UTC(2017, 9, 1);
+const TODAY = Date.now();
+const position = (date: number): string => `${((date - START) / (TODAY - START)) * 100}%`;
+
+const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
+const years = Array.from({ length: new Date(TODAY).getUTCFullYear() - 2017 }, (_, i) => 2018 + i);
+const dated = PROJECTS.map(project => ({
+	...project,
+	start: project.start ? Date.parse(project.start) : undefined,
+	end: project.end ? Date.parse(project.end) : undefined,
+}));
+const bars = dated.flatMap(({ name, kind, start, end = TODAY }) => (start ? [{ name, kind, start, end }] : [])).sort((a, b) => a.start - b.start);
+const period = (start: number, end?: number): string =>
+	end ? month.formatRange(start, end).replace(/\s*\u2013\s*/, " à ") : `depuis ${month.format(start)}`;
+---
+
+<Layout title="Les projets de Paralya" description="Serveurs, mini-jeux et animations : tout ce que Paralya a lancé depuis 2017, et ce que chaque projet est devenu.">
+	<div class="intro wrap">
+		<h1>Les projets</h1>
+		<p>Ce qui tourne encore, ce qui s'est arrêté et ce qui n'est jamais sorti.</p>
+	</div>
+
+	<ol class="bars wrap" aria-hidden="true">
+		{years.map(year => <li class="year" style={{ left: position(Date.UTC(year, 0, 1)) }}><span>20</span>{year - 2000}</li>)}
+		{
+			bars.map(({ name, kind, start, end }) => (
+				<li data-kind={kind} style={{ "--start": position(start), "--end": position(end) }} class:list={["bar", { late: start > Date.UTC(2022, 0, 1) }]}>
+					{name}
+				</li>
+			))
+		}
+	</ol>
+
+	{
+		Object.entries(FATES).map(([fate, label]) => (
+			<section class="wrap">
+				<h2>{label}</h2>
+				<ul>
+					{dated.filter(project => project.fate === fate).map(({ name, kind, start, end, text, became, event }) => (
+						<li data-kind={kind}>
+							<p class="meta">
+								<b>{KINDS[kind].replace(/s$/, "")}</b>{start && `, ${period(start, end)}`}
+							</p>
+							<h3>{event ? <a href={`/histoire#${event}`}>{name}</a> : name}</h3>
+							<p>{french(text)}</p>
+							<p class="became"><b>La suite.</b> {french(became)}</p>
+						</li>
+					))}
+				</ul>
+			</section>
+		))
+	}
+</Layout>
+
+<style>
+	.intro {
+		padding: clamp(2.5rem, 7vw, 5rem) 0 2.5rem;
+	}
+
+	h1 {
+		font-size: clamp(3rem, 9vw, 5.5rem);
+	}
+
+	.intro p {
+		margin-top: 0.75rem;
+		color: var(--soft);
+		font-size: 1.25rem;
+	}
+
+	ul,
+	ol {
+		padding: 0;
+		list-style: none;
+	}
+
+	.bars {
+		position: relative;
+		overflow: hidden;
+		padding: 2.5rem 0 0.5rem;
+	}
+
+	.year {
+		position: absolute;
+		inset-block: 0;
+		padding-left: 0.4rem;
+		border-left: 1px solid var(--line);
+		color: var(--soft);
+		font-size: 0.8125rem;
+		font-weight: 600;
+	}
+
+	[data-kind] {
+		--color: var(--ink);
+	}
+
+	[data-kind="animation"] {
+		--color: var(--meteor);
+	}
+
+	[data-kind="projet"] {
+		--color: #8fa2ff;
+	}
+
+	.bar {
+		position: relative;
+		padding: 0 0 0.75rem var(--start);
+		font-size: 0.875rem;
+		font-weight: 700;
+		line-height: 1.4;
+		white-space: nowrap;
+	}
+
+	.bar::after {
+		content: "";
+		position: absolute;
+		bottom: 0.2rem;
+		left: var(--start);
+		width: max(var(--end) - var(--start), 6px);
+		height: 6px;
+		border-radius: 3px;
+		background: var(--color);
+	}
+
+	/* The name of a late project would run past the right edge of a phone. */
+	.late {
+		padding: 0 calc(100% - var(--end)) 0.75rem 0;
+		text-align: right;
+	}
+
+	section {
+		padding: 3.5rem 0 0;
+	}
+
+	section:last-of-type {
+		padding-bottom: 6rem;
+	}
+
+	h2 {
+		margin-bottom: 1.25rem;
+		color: var(--meteor);
+		font-size: 2rem;
+	}
+
+	section ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
+		gap: 2rem 2.5rem;
+	}
+
+	section li {
+		padding-top: 1rem;
+		border-top: 2px solid var(--color);
+	}
+
+	.meta {
+		color: var(--soft);
+		font-size: 0.9375rem;
+	}
+
+	.meta b {
+		color: var(--color);
+		font-weight: 600;
+	}
+
+	h3 {
+		margin: 0.25rem 0 0.5rem;
+		font-size: 1.5rem;
+	}
+
+	h3 a {
+		color: inherit;
+		text-decoration-color: var(--line);
+		text-underline-offset: 0.2em;
+	}
+
+	h3 a:hover {
+		color: var(--meteor);
+	}
+
+	.became {
+		margin-top: 0.5rem;
+		color: var(--soft);
+	}
+
+	.became b {
+		color: var(--ink);
+		font-weight: 600;
+	}
+
+	@media (max-width: 640px) {
+		.year {
+			padding-left: 0.25rem;
+		}
+
+		.year span {
+			display: none;
+		}
+	}
+</style>

@@ -36,6 +36,11 @@ body {
 	outline-offset: 2px;
 }
 
+.wrap {
+	width: min(72rem, 100% - 2 * var(--gutter));
+	margin-inline: auto;
+}
+
 h1,
 h2,
 h3 {
@@ -47,4 +52,35 @@ h3 {
 
 p {
 	text-wrap: pretty;
+}
+
+.sky .dust {
+	fill: #cfd6ff;
+}
+
+.sky .far {
+	fill: var(--cloud-far);
+}
+
+.sky .near {
+	fill: var(--cloud);
+}
+
+.sky .stars path {
+	fill: var(--ink);
+	transition: fill 0.2s;
+}
+
+.sky .stars g:hover path,
+.sky .stars .current path {
+	fill: var(--meteor);
+}
+
+.sky line {
+	stroke: #5563ad;
+}
+
+.sky text {
+	fill: var(--soft);
+	font: 600 13px "Figtree Variable", sans-serif;
 }

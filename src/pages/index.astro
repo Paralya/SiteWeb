@@ -1,0 +1,413 @@
+---
+import { getCollection } from "astro:content";
+import Moon from "../components/Moon.astro";
+import { ERAS, french } from "../data/labels";
+import { PROJECTS } from "../data/projects";
+import Layout from "../layouts/Layout.astro";
+import { END, drawSky, toPixels } from "../scripts/sky";
+
+const SKY_HEIGHT = 300;
+/** Cuts the empty pixels before the first month and after the last one, where the clouds would end on a cliff. */
+const SKY_BOX = `22 0 ${toPixels(END, 0) - 39} ${SKY_HEIGHT}`;
+const HIGHLIGHTS = ["stat-arena", "kings-game-academy", "elections-2024", "loup-garou-noel-2023"];
+const SWITCH = {
+	date: "20 novembre 2026",
+	facts: [["4 207", "parties jouées"], ["309", "joueurs"], ["27", "joueurs en même temps, le record"]],
+	games: [["Murder Mystery", 403], ["Spectres Game", 232], ["Block Party", 199], ["Traitors Game", 172], ["SheepWars", 139], ["Infected", 139]],
+} as const;
+
+const events = (await getCollection("events")).sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
+const stars = events.map(({ id, data }) => ({ id, time: data.date.getTime(), level: data.level }));
+const highlights = HIGHLIGHTS.map(id => events.find(event => event.id === id)!);
+const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
+---
+
+<Layout
+	title="Paralya, on joue ensemble depuis 2017"
+	description="Un Discord où l'on joue ensemble depuis 2017 : le Switch et ses mini-jeux Minecraft, des Loups-Garous de plusieurs jours et des soirées entre habitués."
+>
+	<div class="hero">
+		<div class="wrap">
+			<h1>On joue ensemble depuis 2017</h1>
+			<p>
+				Paralya est une petite communauté Discord. On y fait des soirées mini-jeux sur Minecraft, des Loups-Garous qui durent plusieurs jours, et de
+				grandes animations inventées sur place.
+			</p>
+			<p class="actions"><a class="button" href="/discord">Rejoindre le Discord</a> <a href="#switch">Découvrir le Switch</a></p>
+			<Moon />
+		</div>
+		<a class="skyline" href="/histoire">
+			<svg class="sky" viewBox={SKY_BOX} preserveAspectRatio="xMaxYMax slice" aria-hidden="true" set:html={drawSky(stars, 0, SKY_HEIGHT, 14)} />
+			<span>Toute l'histoire, une étoile par événement</span>
+		</a>
+	</div>
+
+	<section id="switch">
+		<div class="wrap split">
+			<div>
+				<h2>Le Switch</h2>
+				<p class="lead">
+					Notre serveur Minecraft. Plus de 40 mini-jeux s'y enchaînent, et tout le monde vote pour choisir le suivant. Une partie dure quelques minutes, et
+					l'on recommence.
+				</p>
+				<button id="address" data-address="switch.paralya.fr"><b>switch.paralya.fr</b><span aria-live="polite">Copier l'adresse</span></button>
+				<ul class="facts">{SWITCH.facts.map(([value, label]) => <li><b>{value}</b> {label}</li>)}</ul>
+			</div>
+			<div>
+				<h3>Les plus joués</h3>
+				<ol class="games">
+					{SWITCH.games.map(([name, count]) => <li style={{ "--share": `${(count / SWITCH.games[0][1]) * 100}%` }}><span>{name}</span> <span>{count} parties</span></li>)}
+				</ol>
+				<p class="note">Chiffres du {SWITCH.date}.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="wrap">
+		<h2>Les grandes animations</h2>
+		<p class="lead">Elles se jouent par messages, sur plusieurs jours ou plusieurs mois. Luxio en écrit les règles, et les joueurs s'occupent du reste.</p>
+		<ul class="rows">
+			<li class="next">
+				<p>Bientôt</p>
+				<div>{PROJECTS.filter(project => project.fate === "suite").map(({ name, became }) => <p><b>{name}</b> {french(became)}</p>)}</div>
+			</li>
+			{
+				highlights.map(({ id, data }) => (
+					<li>
+						<p>{month.format(data.date)}</p>
+						<div>
+							<h3><a href={`/histoire#${id}`}>{french(data.title)}</a></h3>
+							<p>{french(data.summary)}</p>
+						</div>
+					</li>
+				))
+			}
+		</ul>
+	</section>
+
+	<section class="wrap">
+		<h2>Neuf ans, sept époques</h2>
+		<ol class="eras">
+			{
+				ERAS.map(({ id, name, years, intro }) => (
+					<li>
+						<a href={`/histoire#${events.find(event => event.data.era === id)!.id}`}>
+							<span>{years}</span>
+							<b>{name}</b>
+							{intro}
+						</a>
+					</li>
+				))
+			}
+		</ol>
+		<p class="more"><a href="/projets">Voir aussi tous les projets, même ceux qui ne sont jamais sortis</a></p>
+	</section>
+
+	<section class="wrap people">
+		<h2>Qui fait Paralya</h2>
+		<p class="lead">Luxio invente et organise les animations. Stoupy développe le Switch et les datapacks. Ils ont réuni leurs deux serveurs en février 2018.</p>
+		<p>
+			D'autres ont porté des projets entiers : airdox_ avec GlassRunner, e_ψ_lon avec le bot des Loups-Garous, leEtan avec Dethrone the King, Holawr et TMH avec
+			Paralya Animations. Zacatruc, Skyzew et Louis ont organisé des soirées et des parties.
+		</p>
+		<p class="actions"><a class="button" href="/discord">Rejoindre le Discord</a></p>
+	</section>
+</Layout>
+
+<script>
+	const address = document.querySelector<HTMLButtonElement>("#address")!;
+	const label = address.querySelector("span")!;
+
+	address.addEventListener("click", async () => {
+		await navigator.clipboard.writeText(address.dataset["address"]!);
+		label.textContent = "Adresse copiée";
+		setTimeout(() => (label.textContent = "Copier l'adresse"), 2000);
+	});
+</script>
+
+<style>
+	.hero {
+		overflow: hidden;
+		background: linear-gradient(var(--deep), var(--dusk) 80%, var(--night));
+	}
+
+	.hero .wrap {
+		position: relative;
+		padding: clamp(3rem, 9vh, 6rem) 0 1.5rem;
+	}
+
+	h1 {
+		max-width: 9ch;
+		font-size: clamp(3.25rem, 10vw, 7.5rem);
+		line-height: 0.95;
+	}
+
+	.hero p:not(.actions) {
+		max-width: 34rem;
+		margin-top: 1.5rem;
+		font-size: 1.25rem;
+	}
+
+	.hero :global(.moon) {
+		position: absolute;
+		top: clamp(2rem, 8vh, 5rem);
+		right: 0;
+		width: clamp(5rem, 22vw, 17rem);
+	}
+
+	.actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75rem 1.75rem;
+		margin-top: 2rem;
+	}
+
+	a {
+		color: var(--ink);
+		text-decoration-color: var(--soft);
+		text-underline-offset: 0.2em;
+	}
+
+	a:hover {
+		color: var(--meteor);
+	}
+
+	.button {
+		padding: 0.8rem 1.4rem;
+		border-radius: 99px;
+		background: var(--meteor);
+		color: var(--deep);
+		font-weight: 700;
+		text-decoration: none;
+	}
+
+	.button:hover {
+		background: var(--ink);
+		color: var(--deep);
+	}
+
+	.button:active,
+	#address:active {
+		transform: scale(0.98);
+	}
+
+	.skyline {
+		position: relative;
+		display: block;
+		text-decoration: none;
+	}
+
+	.skyline svg {
+		display: block;
+		width: 100%;
+		min-height: 220px;
+		max-height: 420px;
+	}
+
+	.skyline span {
+		position: absolute;
+		bottom: 2.75rem;
+		left: var(--gutter);
+		max-width: calc(100% - 2 * var(--gutter));
+		padding: 0.4rem 0.9rem;
+		border-radius: 99px;
+		background: var(--deep);
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	section {
+		padding-block: clamp(4rem, 9vw, 7rem) 0;
+		scroll-margin-top: 0;
+	}
+
+	h2 {
+		font-size: clamp(2.5rem, 7vw, 4.5rem);
+		line-height: 1;
+	}
+
+	h3 {
+		font-size: 1.5rem;
+	}
+
+	.lead {
+		max-width: 38rem;
+		margin-top: 1rem;
+		font-size: 1.1875rem;
+	}
+
+	.split {
+		display: grid;
+		grid-template-columns: 1.3fr 1fr;
+		gap: 3rem clamp(2rem, 6vw, 6rem);
+	}
+
+	ul,
+	ol {
+		padding: 0;
+		list-style: none;
+	}
+
+	#address {
+		display: inline-flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.25rem 1.25rem;
+		margin-top: 1.75rem;
+		padding: 0.9rem 1.25rem;
+		border: 2px solid var(--meteor);
+		border-radius: 10px;
+		background: none;
+		color: var(--soft);
+		font: 600 0.9375rem "Figtree Variable", sans-serif;
+		cursor: pointer;
+	}
+
+	#address:hover {
+		background: var(--dusk);
+	}
+
+	#address b {
+		color: var(--ink);
+		font: 400 clamp(1.5rem, 5vw, 2rem)/1.1 var(--display);
+	}
+
+	#address span {
+		min-width: 7.5rem;
+		text-align: left;
+	}
+
+	.facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 2.25rem;
+		margin-top: 1.75rem;
+		color: var(--soft);
+	}
+
+	.facts b {
+		color: var(--ink);
+		font: 400 1.75rem/1 var(--display);
+	}
+
+	.games {
+		margin-top: 1rem;
+	}
+
+	.games li {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 0.4rem;
+		padding: 0.5rem 0.75rem;
+		border-radius: 6px;
+		background: linear-gradient(90deg, var(--cloud) var(--share), var(--dusk) var(--share));
+		font-weight: 600;
+	}
+
+	.games span:last-child {
+		color: #c6cdf5;
+		font-variant-numeric: tabular-nums;
+		font-weight: 400;
+	}
+
+	.note {
+		margin-top: 0.75rem;
+		color: var(--soft);
+		font-size: 0.9375rem;
+	}
+
+	.rows {
+		margin-top: 2.5rem;
+	}
+
+	.rows li {
+		display: grid;
+		grid-template-columns: 14rem 1fr;
+		gap: 0.25rem 2rem;
+		padding: 1.5rem 0;
+		border-top: 1px solid var(--line);
+	}
+
+	.rows li > p {
+		color: var(--soft);
+		line-height: 1.75rem;
+	}
+
+	.rows li > p::first-letter {
+		text-transform: uppercase;
+	}
+
+	.rows div {
+		max-width: 44rem;
+	}
+
+	.rows h3 {
+		margin-bottom: 0.35rem;
+	}
+
+	.rows .next > p {
+		color: var(--meteor);
+		font-weight: 600;
+	}
+
+	.rows b {
+		margin-right: 0.35rem;
+		font: 400 1.25rem/1 var(--display);
+	}
+
+	.eras {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr));
+		gap: 0.5rem 2.5rem;
+		margin-top: 2rem;
+	}
+
+	.eras a {
+		display: block;
+		height: 100%;
+		padding: 1.25rem 0;
+		color: var(--soft);
+		text-decoration: none;
+	}
+
+	.eras span {
+		display: block;
+		color: var(--meteor);
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	.eras b {
+		display: block;
+		margin: 0.15rem 0 0.35rem;
+		color: var(--ink);
+		font: 400 1.75rem/1.1 var(--display);
+	}
+
+	.eras a:hover b {
+		color: var(--meteor);
+	}
+
+	.more {
+		margin-top: 1.5rem;
+	}
+
+	.people {
+		padding-bottom: clamp(5rem, 11vw, 9rem);
+	}
+
+	.people p:not(.lead, .actions) {
+		max-width: 44rem;
+		margin-top: 1rem;
+		color: var(--soft);
+	}
+
+	@media (max-width: 860px) {
+		.split,
+		.rows li {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
