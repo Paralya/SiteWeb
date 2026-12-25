@@ -1,5 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
+import pillars from "../assets/switch/pillars-of-fortune.jpg";
+import tntRun from "../assets/switch/tnt-run.jpg";
+import warden from "../assets/switch/warden-escape.jpg";
 import Moon from "../components/Moon.astro";
 import { HOME } from "../data/home";
 import { ERAS, french } from "../data/labels";
@@ -17,6 +21,7 @@ const FACTS = [
 	[figures.visitors, "joueurs"],
 	[figures.peak, "joueurs en même temps, le record"],
 ] as const;
+const PICTURES = [["TNT Run", tntRun], ["Pillars of Fortune", pillars], ["Warden Escape", warden]] as const;
 
 const events = (await getCollection("events")).sort((a, b) => a.data.date.getTime() - b.data.date.getTime());
 const stars = events.map(({ id, data }) => ({ id, time: data.date.getTime(), level: data.level }));
@@ -58,6 +63,9 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 				<p class="note"><a href="/switch/">Voir tous les chiffres du Switch V1</a></p>
 			</div>
 		</div>
+		<ul class="pictures wrap">
+			{PICTURES.map(([name, picture]) => <li><Image src={picture} alt="" width={1100} /><span>{name}</span></li>)}
+		</ul>
 	</section>
 
 	<section class="wrap">
@@ -279,6 +287,45 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 		font: 400 1.75rem/1 var(--display);
 	}
 
+	.pictures {
+		display: grid;
+		grid-template-columns: repeat(5, 1fr);
+		gap: 0.75rem;
+		margin-top: 3rem;
+	}
+
+	.pictures li {
+		position: relative;
+		grid-column: span 2;
+		height: clamp(11rem, 24vw, 20rem);
+	}
+
+	.pictures li:first-child {
+		grid-column: span 3;
+	}
+
+	.pictures li:last-child {
+		grid-column: span 5;
+	}
+
+	.pictures img {
+		width: 100%;
+		height: 100%;
+		border-radius: 10px;
+		object-fit: cover;
+	}
+
+	.pictures span {
+		position: absolute;
+		bottom: 0.75rem;
+		left: 0.75rem;
+		padding: 0.3rem 0.8rem;
+		border-radius: 99px;
+		background: var(--deep);
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
 	.rows {
 		margin-top: 2.5rem;
 	}
@@ -369,6 +416,31 @@ const month = new Intl.DateTimeFormat("fr-FR", { month: "long", year: "numeric",
 		.split,
 		.rows li {
 			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.pictures {
+			grid-template-columns: 1fr 1fr;
+			gap: 0.5rem;
+		}
+
+		.pictures li:nth-child(n) {
+			height: 9rem;
+		}
+
+		.pictures li:not(:last-child) {
+			grid-column: span 1;
+		}
+
+		.pictures li:last-child {
+			grid-column: span 2;
+		}
+
+		.pictures span {
+			bottom: 0.4rem;
+			left: 0.4rem;
+			font-size: 0.8125rem;
 		}
 	}
 </style>

@@ -5,6 +5,7 @@ era: v1
 kind: minecraft
 level: 1
 source: "518162429436231691"
+picture: "La fin d'une partie, le 6 mars 2020."
 summary: Stoupy invente un UHC à rôles cachés inspiré de l'actualité. Gouvernement et Gilets jaunes s'affrontent sans savoir qui est qui.
 facts:
   - ["37", "joueurs au maximum"]
